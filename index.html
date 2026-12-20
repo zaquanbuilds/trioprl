@@ -1222,6 +1222,7 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
 /* drop 2: rejected items, caps, photo-only cards, cap gallery */
 .card .art img.ph{width:100%!important;height:100%!important;object-fit:cover;max-width:none!important;max-height:none!important;transform:none}
 .card .rejb{position:absolute;top:12px;right:12px;z-index:3;font-size:11px;font-weight:700;color:#fff;background:#B3261E;border-radius:999px;padding:4px 9px;letter-spacing:.01em}
+#pMain .rejb.big{position:absolute;top:16px;left:16px;z-index:3;font-size:13px;font-weight:700;color:#fff;background:#B3261E;border-radius:999px;padding:6px 12px}
 .rej-note{display:flex;flex-direction:column;gap:4px;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:#FDECEA;border:1px solid #F3C2BD;color:#5F1A14;font-size:14px;line-height:1.45}
 .rej-note b{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#B3261E}
 .rej-note[hidden]{display:none}
@@ -2070,7 +2071,7 @@ function renderProduct(){
   if(m.dataset.key!==key){
     m.dataset.key=key;
     const v=views[view],om=String(v)[0]==="m";
-    m.innerHTML=`<img class="shot-main${v==="cut"?" c":""}" src="${src(v)}" alt="${p.name}, ${om?"on model":"photo "+(view+1)}">${om?'<span class="omk big">On model</span>':""}`;
+    m.innerHTML=`<img class="shot-main${v==="cut"?" c":""}" src="${src(v)}" alt="${p.name}, ${om?"on model":"photo "+(view+1)}">${om?'<span class="omk big">On model</span>':""}${p.rej?'<span class="rejb big">Rejected item · check sizing</span>':""}`;
   }
   const wa=document.getElementById("waBtn");wa.href=waLink(p,size);
   document.getElementById("pDetails").innerHTML=p.det.map(d=>`<li>${d}</li>`).join("");
