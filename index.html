@@ -1179,6 +1179,35 @@ footer{background:var(--gray)}
 .lb-grid figure:hover img{transform:scale(1.03)}
 @media(max-width:720px){.lb-grid{grid-template-columns:1fr 1fr;gap:8px}.lb-grid figure{border-radius:14px}}
 .catrow .ico img.m{object-position:50% 50%}
+/* SEARCH */
+html.srch-open{overflow:hidden}
+.srch{position:fixed;inset:0;z-index:120}
+.srch-back{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .2s}
+.srch-panel{position:relative;background:#fff;max-height:100dvh;overflow:auto;padding:14px 0 28px;transform:translateY(-12px);opacity:0;transition:transform .2s,opacity .2s;box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.srch.on .srch-back{opacity:1}.srch.on .srch-panel{transform:none;opacity:1}
+.srch-bar{display:flex;align-items:center;gap:10px;border-bottom:1px solid #D2D2D7;padding:8px 0 12px}
+.srch-bar svg{width:22px;height:22px;flex:none;fill:none;stroke:#1D1D1F;stroke-width:1.8;stroke-linecap:round}
+.srch-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 22px/1.2 var(--display);color:#1D1D1F;padding:6px 0;-webkit-appearance:none;appearance:none}
+.srch-bar input::-webkit-search-cancel-button{-webkit-appearance:none}
+.srch-bar input::placeholder{color:#A1A1A6}
+.srch-x{all:unset;cursor:pointer;font:14px var(--body);color:#1E2A50;padding:8px 4px}
+.srch-x:focus-visible{outline:2px solid #1D1D1F;border-radius:6px}
+.srch-h{font:600 12px var(--body);color:#6E6E73;margin:18px 0 10px}
+.srch-chips{display:flex;flex-wrap:wrap;gap:8px}
+.srch-chips button{all:unset;cursor:pointer;font:14px var(--body);color:#1D1D1F;background:#F5F5F7;border-radius:999px;padding:8px 14px}
+.srch-chips button:hover,.srch-chips button:focus-visible{background:#E8E8ED}
+.srch-res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 24px}
+.srch-res a{display:flex;align-items:center;gap:14px;padding:8px;border-radius:14px;color:#1D1D1F;text-decoration:none}
+.srch-res a:hover,.srch-res a:focus-visible{background:#F5F5F7;outline:0}
+.srch-res img{width:52px;height:65px;object-fit:contain;background:#F5F5F7;border-radius:10px;flex:none}
+.srch-res span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srch-res b{font:600 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch-res small{font:13px var(--body);color:#6E6E73}
+.srch-res em{font:500 14px var(--body);font-style:normal;color:#1D1D1F}
+.srch-none{grid-column:1/-1;font:15px/1.5 var(--body);color:#6E6E73;padding:10px 0}
+.srch-none a{color:#1E2A50}
+@media (max-width:734px){.srch-bar input{font-size:19px}.srch-res{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.srch-back,.srch-panel{transition:none}}
 /* BACK BAR (pinned under the header) */
 .backbar{border-top:1px solid rgba(0,0,0,.06)}
 .backbar .wrap{display:flex;align-items:center;min-height:40px}
@@ -1299,7 +1328,7 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
         <span class="emblem" role="img" aria-label="Trio PRL"></span>
       </a>
       <div class="nav-tools">
-        <a href="#shop" aria-label="Search">Search</a>
+        <a href="#shop" id="searchBtn" aria-haspopup="dialog" aria-controls="srch">Search</a>
         <a class="acct" href="https://wa.me/60193136912" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </nav>
@@ -1818,6 +1847,23 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
   </div>
 </div></footer>
 
+<div class="srch" id="srch" hidden>
+  <div class="srch-back" data-srch-close></div>
+  <div class="srch-panel" role="dialog" aria-modal="true" aria-label="Search the shop">
+    <div class="wrap">
+      <div class="srch-bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="srchIn" type="search" placeholder="Search shirts and tees" autocomplete="off" enterkeyhint="search" aria-label="Search shirts and tees">
+        <button type="button" class="srch-x" data-srch-close aria-label="Close search">Cancel</button>
+      </div>
+      <div id="srchQuick" class="srch-quick"><p class="srch-h">Quick links</p><div class="srch-chips">
+        <button type="button" data-q="Oxford">Oxford</button><button type="button" data-q="Poplin">Poplin</button><button type="button" data-q="Linen">Linen</button><button type="button" data-q="Collared Tees">Collared Tees</button><button type="button" data-q="stripe">Stripes</button><button type="button" data-q="white">White</button>
+      </div></div>
+      <p class="srch-h" id="srchCount" hidden></p>
+      <ul class="srch-res" id="srchRes"></ul>
+    </div>
+  </div>
+</div>
 <div class="qv" id="qv" hidden>
   <div class="qv-back" data-qv-close></div>
   <div class="qv-panel" role="dialog" aria-modal="true" aria-labelledby="qvName">
@@ -2458,6 +2504,29 @@ document.querySelectorAll("[data-shelf]").forEach(sh=>{
   pv.addEventListener("click",()=>sh.scrollBy({left:-step()*1.5}));nx.addEventListener("click",()=>sh.scrollBy({left:step()*1.5}));
   sh.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);setTimeout(upd,300);
 });
+// search: live results over the whole catalogue
+(()=>{const box=document.getElementById("srch"),inp=document.getElementById("srchIn"),res=document.getElementById("srchRes"),cnt=document.getElementById("srchCount"),quick=document.getElementById("srchQuick");
+  const ALIAS={grey:"gray",tee:"collared tees",tees:"collared tees",tshirt:"collared tees",polo:"collared tees",kemeja:"shirt",striped:"stripe",stripes:"stripe",check:"checkered",checked:"checkered",plaid:"checkered",shirts:"shirt",purple:"purple",pink:"pink"};
+  const hay=p=>(p.name+" "+p.cat+" "+p.colour+" "+(p.cat==="Collared Tees"?"collared tees tee polo":"shirt kemeja")).toLowerCase();
+  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function run(){const q=inp.value.trim().toLowerCase();quick.hidden=!!q;
+    if(!q){res.innerHTML="";cnt.hidden=true;return;}
+    const toks=q.split(/[\s,]+/).filter(Boolean).map(t=>ALIAS[t.replace(/[^a-z0-9-]/g,"")]||t);
+    const hits=P.filter(p=>{const h=hay(p);return toks.every(t=>h.includes(t));});
+    cnt.hidden=false;cnt.textContent=hits.length?(hits.length+(hits.length===1?" piece":" pieces")):"";
+    res.innerHTML=hits.length?hits.map(p=>`<li><a href="#product/${p.slug}" data-slug="${p.slug}"><img src="p/${p.slug}/cut.webp" alt="" loading="lazy" width="64" height="80"><span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span><em>RM${p.price}</em></a></li>`).join(""):`<li class="srch-none">No match for “${esc(inp.value.trim())}”. Try a colour or Oxford, Poplin, Linen, Tees. Or <a href="https://wa.me/60193136912" target="_blank" rel="noopener">ask us on WhatsApp</a>.</li>`;}
+  let last=null;
+  function open(){last=document.activeElement;box.hidden=false;document.documentElement.classList.add("srch-open");requestAnimationFrame(()=>box.classList.add("on"));setTimeout(()=>inp.focus(),30);run();}
+  function close(){box.classList.remove("on");document.documentElement.classList.remove("srch-open");setTimeout(()=>{box.hidden=true;},200);if(last&&last.focus)last.focus();}
+  document.getElementById("searchBtn").addEventListener("click",e=>{e.preventDefault();open();});
+  inp.addEventListener("input",run);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=res.querySelector("a[data-slug]");if(a){e.preventDefault();a.click();}}});
+  box.addEventListener("click",e=>{if(e.target.closest("[data-srch-close]")){close();return;}
+    const c=e.target.closest("[data-q]");if(c){inp.value=c.dataset.q;run();inp.focus();return;}
+    const a=e.target.closest("a[data-slug]");if(a){close();}});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close();
+    if(e.key==="/"&&box.hidden&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();open();}});
+})();
 // routing with curtain transition
 const VIEWS=["home","shop","product","rewards","care","about"];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
