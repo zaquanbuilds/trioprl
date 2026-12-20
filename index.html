@@ -1218,6 +1218,18 @@ html.srch-open{overflow:hidden}
 .backbar button:focus-visible{outline:2px solid #1D1D1F;outline-offset:2px;border-radius:6px}
 header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site .backbar .bk-ar{color:#1D1D1F!important;display:inline-block}header.site .backbar #backBtn{color:#6E6E73!important}
 @media (max-width:734px){.backbar .wrap{min-height:36px}.backbar button{font-size:13px}}
+
+/* drop 2: rejected items, caps, photo-only cards, cap gallery */
+.card .art img.ph{width:100%!important;height:100%!important;object-fit:cover;max-width:none!important;max-height:none!important;transform:none}
+.card .rejb{position:absolute;top:12px;right:12px;z-index:3;font-size:11px;font-weight:700;color:#fff;background:#B3261E;border-radius:999px;padding:4px 9px;letter-spacing:.01em}
+.rej-note{display:flex;flex-direction:column;gap:4px;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:#FDECEA;border:1px solid #F3C2BD;color:#5F1A14;font-size:14px;line-height:1.45}
+.rej-note b{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#B3261E}
+.rej-note[hidden]{display:none}
+.capdrop .cap-wide{position:relative;display:block;margin:0 0 18px;border-radius:var(--r);overflow:hidden;background:var(--gray)}
+.capdrop .cap-wide img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.capdrop .cw-cta{position:absolute;left:20px;bottom:18px;background:rgba(255,255,255,.92);color:var(--text);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+.capdrop .xf{flex:none;width:min(260px,64vw);aspect-ratio:4/5;margin:0;border-radius:var(--r);overflow:hidden;background:var(--gray)}
+.capdrop .xf img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1375,6 +1387,34 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
     <div class="wrap shelf-nav"><button type="button" class="sn prev" aria-label="Previous">‹</button><button type="button" class="sn next" aria-label="Next">›</button></div>
   </section>
 
+  <section class="shelf-sec capdrop" data-fx aria-label="The cap drop">
+    <div class="wrap"><h2 class="shelf-h"><b>The cap drop.</b> <span>Eight colours, shot in the studio.</span></h2>
+      <a class="cap-wide" href="#shop" data-filter="Caps"><img src="p/_look/caps-wide.webp" alt="All eight Trio PRL caps stacked together" loading="lazy" width="1600" height="900"><span class="cw-cta">Shop caps <i>›</i></span></a>
+    </div>
+    <div class="shelf" data-shelf>
+      <figure class="xf"><img src="p/_look/x01.webp" alt="White oxford short sleeve, on model" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x02.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x03.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x04.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x05.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x06.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x07.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x08.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x09.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x10.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x11.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x12.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x13.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x14.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x15.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x16.webp" alt="Trio PRL caps, campaign photo" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x17.webp" alt="Pink cap, behind the scenes" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x18.webp" alt="Red cap, behind the scenes" loading="lazy" decoding="async" width="960" height="1200"></figure>
+      <figure class="xf"><img src="p/_look/x19.webp" alt="White cap, behind the scenes" loading="lazy" decoding="async" width="960" height="1200"></figure>
+    </div>
+    <div class="wrap shelf-nav"><button type="button" class="sn prev" aria-label="Previous">‹</button><button type="button" class="sn next" aria-label="Next">›</button></div>
+  </section>
+
   <section class="wrap lookbook" data-fx aria-label="The campaign">
     <h2 class="shelf-h"><b>The campaign.</b> <span>Trio, out and about in KL.</span></h2>
     <div class="lb-grid">
@@ -1393,14 +1433,20 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
       <a href="#shop" data-filter="Poplin"><span class="ico"><img class="m" src="p/_look/c-poplin.webp" alt="" loading="lazy"></span><span>Poplin</span></a>
       <a href="#shop" data-filter="Linen"><span class="ico"><img class="m" src="p/_look/c-linen.webp" alt="" loading="lazy"></span><span>Linen</span></a>
       <a href="#shop" data-filter="Collared Tees"><span class="ico"><img class="m" src="p/_look/c-tees.webp" alt="" loading="lazy"></span><span>Collared Tees</span></a>
+      <a href="#shop" data-filter="Knitwear"><span class="ico"><img class="m" src="p/_look/c-knit.webp" alt="" loading="lazy"></span><span>Knitwear</span></a>
+      <a href="#shop" data-filter="Caps"><span class="ico"><img class="m" src="p/_look/c-caps.webp" alt="" loading="lazy"></span><span>Caps</span></a>
     </div>
   </section>
 
   <section class="shelf-sec" data-fx>
     <div class="wrap"><h2 class="shelf-h"><b>The latest.</b> <span>One look at what's new.</span></h2></div>
     <div class="shelf" data-shelf>
+      <a class="feat photo" href="#shop" data-filter="Caps" style="--a:#F5F5F7;--b:#F5F5F7">
+        <div class="ft"><span class="k">New · Caps</span><h3>Eight caps. One size.</h3><p>RM140.</p></div>
+        <div class="fa"><img src="p/_look/f-caps.webp" alt="" loading="lazy"></div>
+      </a>
       <a class="feat photo" href="#shop" data-filter="Oxford" style="--a:#1D1D1F;--b:#1D1D1F">
-        <div class="ft"><span class="k">Oxford</span><h3>The oxford shirt.</h3><p>Twelve colours. RM220.</p></div>
+        <div class="ft"><span class="k">Oxford</span><h3>The oxford shirt.</h3><p>Sixteen colours. From RM170.</p></div>
         <div class="fa"><img src="p/_look/f-oxford.webp" alt="" loading="lazy"></div>
       </a>
       <a class="feat photo" href="#shop" data-filter="Linen" style="--a:#F5F5F7;--b:#F5F5F7">
@@ -1420,7 +1466,7 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
   </section>
 
   <section class="shelf-sec" data-fx>
-    <div class="wrap"><h2 class="shelf-h"><b>New in.</b> <span>Oxford, poplin, linen and collared tees.</span></h2></div>
+    <div class="wrap"><h2 class="shelf-h"><b>New in.</b> <span>Shirts, knitwear and caps.</span></h2></div>
     <div class="shelf grid" id="homeGrid" data-shelf></div>
     <div class="wrap shelf-nav"><button type="button" class="sn prev" aria-label="Previous">‹</button><button type="button" class="sn next" aria-label="Next">›</button></div>
   </section>
@@ -1490,6 +1536,7 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
         <div class="eyebrow" id="pEyebrow"></div>
         <h1 id="pName"></h1>
         <div class="price" id="pPrice"></div>
+        <div class="rej-note" id="pRej" hidden><b>Rejected item</b><span>Priced lower because it did not pass the factory's final checks. Sizes on rejected items can run differently from the label, so message us before you buy and we will measure it for you.</span></div>
         <p class="desc" id="pDesc"></p>
         <div>
           <div class="opt-label">Colour <span id="pColour"></span></div>
@@ -1837,7 +1884,7 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
       <a class="foot-logo" href="#home" aria-label="Trio PRL home"><span class="emblem" role="img" aria-label="Trio PRL"></span></a>
       <p style="margin:18px 0 0;max-width:34ch">The smart buyer never overpays.<br>Teras Jernang, Bangi.</p>
     </div>
-    <div><h4>Shop</h4><ul><li><a href="#shop" data-filter="All">All pieces</a></li><li><a href="#shop" data-filter="Oxford">Oxford</a></li><li><a href="#shop" data-filter="Poplin">Poplin</a></li><li><a href="#shop" data-filter="Linen">Linen</a></li><li><a href="#shop" data-filter="Collared Tees">Collared Tees</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop" data-filter="All">All pieces</a></li><li><a href="#shop" data-filter="Oxford">Oxford</a></li><li><a href="#shop" data-filter="Poplin">Poplin</a></li><li><a href="#shop" data-filter="Linen">Linen</a></li><li><a href="#shop" data-filter="Collared Tees">Collared Tees</a></li><li><a href="#shop" data-filter="Knitwear">Knitwear</a></li><li><a href="#shop" data-filter="Caps">Caps</a></li></ul></div>
     <div><h4>Client care</h4><ul><li><a href="#rewards">Rewards (soon)</a></li><li><a href="#about">About us</a></li><li><a href="#care">Care guide</a></li><li><a href="#product">Size guide</a></li><li><a href="#product">How to order</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/trio.prl_/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@trio.prl3" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://wa.me/60193136912" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
   </div>
@@ -1886,6 +1933,22 @@ header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site
 
 <script>
 const P=[
+ {"id":32,"slug":"cloudy-pink-oxford","m":3,"name":"Cloudy Pink Oxford","cat":"Oxford","colour":"Cloudy Pink","price":170,"photos":3,"hex":"#C9ABAF","top":0.142,"bot":0.857,"short":false,"rej":true},
+ {"id":33,"slug":"black-oxford-short-sleeve","m":3,"name":"Black Oxford Short Sleeve","cat":"Oxford","colour":"Black (short sleeve)","price":220,"photos":3,"hex":"#0B1416","top":0.168,"bot":0.83,"short":true},
+ {"id":34,"slug":"pink-oxford-short-sleeve","m":3,"name":"Pink Oxford Short Sleeve","cat":"Oxford","colour":"Pink (short sleeve)","price":220,"photos":3,"hex":"#C4A0A6","top":0.174,"bot":0.825,"short":true},
+ {"id":35,"slug":"white-oxford-short-sleeve","m":2,"name":"White Oxford Short Sleeve","cat":"Oxford","colour":"White (short sleeve)","price":220,"photos":3,"hex":"#D1D1CF","top":0.178,"bot":0.821,"short":true},
+ {"id":36,"slug":"mossy-green-linen","m":3,"name":"Mossy Green Linen","cat":"Linen","colour":"Mossy Green","price":220,"photos":3,"hex":"#273127","top":0.106,"bot":0.892,"short":false},
+ {"id":37,"slug":"white-collared-tee","m":3,"name":"White Collared Tee","cat":"Collared Tees","colour":"White","price":160,"photos":0,"hex":"#F1F0EC","top":0,"bot":1,"nocut":true,"short":true},
+ {"id":38,"slug":"baby-blue-stripe-knit-oxford","m":4,"name":"Baby Blue Stripe Knit Oxford","cat":"Knitwear","colour":"Baby Blue Stripe","price":170,"photos":3,"hex":"#99ACC5","top":0.099,"bot":0.9,"short":false,"rej":true,"knit":"oxford"},
+ {"id":39,"slug":"sandy-brown-halfzipper","m":4,"name":"Sandy Brown Halfzipper","cat":"Knitwear","colour":"Sandy Brown","price":210,"photos":3,"hex":"#8E6C4A","top":0.107,"bot":0.891,"short":false,"rej":true},
+ {"id":40,"slug":"night-black-cap","name":"Night Black Cap","cat":"Caps","colour":"Night Black","price":140,"photos":4,"hex":"#1A2230","top":0.105,"bot":0.893,"short":false},
+ {"id":41,"slug":"dark-blue-cap","name":"Dark Blue Cap","cat":"Caps","colour":"Dark Blue","price":140,"photos":4,"hex":"#1E2A44","top":0.102,"bot":0.897,"short":false},
+ {"id":42,"slug":"white-cap","name":"White Cap","cat":"Caps","colour":"White","price":140,"photos":4,"hex":"#F1EEE8","top":0.132,"bot":0.866,"short":false},
+ {"id":43,"slug":"red-cap","name":"Red Cap","cat":"Caps","colour":"Red","price":140,"photos":4,"hex":"#D3241C","top":0.122,"bot":0.876,"short":false},
+ {"id":44,"slug":"pink-cap","name":"Pink Cap","cat":"Caps","colour":"Pink","price":140,"photos":4,"hex":"#F1C4CA","top":0.126,"bot":0.873,"short":false},
+ {"id":45,"slug":"yellow-cap","name":"Yellow Cap","cat":"Caps","colour":"Yellow","price":140,"photos":4,"hex":"#F0DE8E","top":0.143,"bot":0.855,"short":false},
+ {"id":46,"slug":"army-green-cap","name":"Army Green Cap","cat":"Caps","colour":"Army Green","price":140,"photos":4,"hex":"#55603F","top":0.102,"bot":0.897,"short":false},
+ {"id":47,"slug":"dark-brown-cap","name":"Dark Brown Cap","cat":"Caps","colour":"Dark Brown","price":140,"photos":4,"hex":"#3E2616","top":0.135,"bot":0.864,"short":false},
  {"id":1,"slug":"baby-blue-oxford","m":3,"name":"Baby Blue Oxford","cat":"Oxford","colour":"Baby Blue","price":220,"photos":3,"hex":"#B6C1CE","top":0.123,"bot":0.876,"short":false},
  {"id":2,"slug":"dark-blue-oxford","name":"Dark Blue Oxford","cat":"Oxford","colour":"Dark Blue","price":220,"photos":3,"hex":"#0D2340","top":0.115,"bot":0.884,"short":false},
  {"id":3,"slug":"emerald-green-oxford","name":"Emerald Green Oxford","cat":"Oxford","colour":"Emerald Green","price":220,"photos":3,"hex":"#0E5048","top":0.129,"bot":0.869,"short":false},
@@ -1924,12 +1987,18 @@ const FABRIC={
   "Oxford":{desc:"Soft oxford cloth with a button-down collar.",det:["Oxford cloth","Button-down collar","Long sleeves, buttoned cuffs","Curved hem"]},
   "Poplin":{desc:"Smooth, crisp poplin with a button-down collar.",det:["Poplin","Button-down collar","Long sleeves, buttoned cuffs","Curved hem"]},
   "Linen":{desc:"Light, airy linen. Made for warm days.",det:["Linen","Button-down collar","Buttoned cuffs","Curved hem"]},
-  "Collared Tees":{desc:"A soft knit collared tee with a two-button placket.",det:["Knit collared tee","Two-button placket","Ribbed collar and sleeve bands","Short sleeves"]}
+  "Collared Tees":{desc:"A soft knit collared tee with a two-button placket.",det:["Knit collared tee","Two-button placket","Ribbed collar and sleeve bands","Short sleeves"]},
+  "Knitwear":{desc:"A soft knit half-zip pullover with a stand collar.",det:["Soft cotton knit","Half-zip stand collar","Long sleeves, ribbed cuffs","Ribbed hem"]},
+  "Caps":{desc:"A washed cotton chino cap with an adjustable strap. One size fits most.",det:["Cotton chino twill","Six panels, curved brim","Adjustable strap with metal buckle","One size"]}
 };
-P.forEach(p=>{const f=FABRIC[p.cat];p.desc=f.desc;p.det=f.det.slice();
-  if(p.cat==="Linen")p.det[2]=p.short?"Short sleeves":"Long sleeves, buttoned cuffs";});
-const CATS=["Oxford","Poplin","Linen","Collared Tees"];
+const KNIT_OXFORD={desc:"A knit oxford with a button-down collar. Soft and stretchy like a polo, sharp like a shirt.",det:["Knit oxford","Button-down collar","Long sleeves, buttoned cuffs","Curved hem"]};
+P.forEach(p=>{const f=p.knit?KNIT_OXFORD:FABRIC[p.cat];p.desc=f.desc;p.det=f.det.slice();
+  if(p.cat==="Linen"||p.cat==="Oxford")p.det[2]=p.short?"Short sleeves":"Long sleeves, buttoned cuffs";
+  if(p.rej){p.det.unshift("Rejected item: check sizing with us");}});
+const CATS=["Oxford","Poplin","Linen","Collared Tees","Knitwear","Caps"];
 const img=(p,f)=>`p/${p.slug}/${f}`;
+const art=p=>img(p,p.nocut?"m1.webp":"cut.webp");
+const sizesFor=p=>p.cat==="Caps"?["One size"]:SIZES;
 const rm=n=>"RM"+n.toLocaleString("en-MY");
 const off=()=>0;
 // WhatsApp: add the shop's number here (country code, no + or spaces), e.g. "60123456789".
@@ -1941,7 +2010,7 @@ const logTo=(type,data)=>{if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST
 const waLink=(p,sz)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi Trio PRL, is the ${p.name} (${rm(p.price)})${sz?` available in size ${sz}`:" available"}?`)}`;
 function card(p,i=0){
   return `<button class="card" type="button" data-id="${p.id}" style="--i:${i}">
-    <div class="frame"><div class="art shot"><img src="${img(p,"cut.webp")}" alt="${p.name}" loading="lazy" decoding="async" width="800" height="1000"></div><span class="quick">View piece</span>${p.m?'<span class="onm">On model</span>':""}</div>
+    <div class="frame"><div class="art shot"><img src="${art(p)}"${p.nocut?' class="ph"':""} alt="${p.name}" loading="lazy" decoding="async" width="800" height="1000"></div><span class="quick">View piece</span>${p.m?'<span class="onm">On model</span>':""}${p.rej?'<span class="rejb">Rejected item</span>':""}</div>
     <div class="meta"><span class="line">${p.cat}</span><span class="name">${p.name}</span>
       <div class="price"><span class="now">${rm(p.price)}</span></div></div>
   </button>`;
@@ -1987,9 +2056,11 @@ function renderProduct(){
   document.getElementById("swatches").innerHTML=sib.map(k=>`<button type="button" aria-label="${k.colour}" title="${k.colour}" aria-pressed="${k.id===p.id}" data-sku="${k.id}" style="background:${k.hex} url(${img(k,"sw.webp")}) center/cover"></button>`).join("");
   const sz=document.getElementById("sizes");
   sz.style.gridTemplateColumns="";
-  sz.innerHTML=SIZES.map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===size}">${s}</button>`).join("");
-  document.getElementById("pSizeNote").textContent=size?("Selected: "+size):"Ask us to check stock";
-  const views=["cut"];for(let i=2;i<=p.photos;i++)views.push(i);for(let i=1;i<=(p.m||0);i++)views.push("m"+i);
+  sz.innerHTML=sizesFor(p).map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===size}">${s}</button>`).join("");
+  document.getElementById("pSizeNote").textContent=size?("Selected: "+size):(p.rej?"Rejected item: ask us to measure":"Ask us to check stock");
+  const rn=document.getElementById("pRej");rn.hidden=!p.rej;
+  document.getElementById("fitBtn").hidden=p.cat==="Caps"||!!p.rej;
+  const views=p.nocut?[]:["cut"];for(let i=2;i<=p.photos;i++)views.push(i);for(let i=1;i<=(p.m||0);i++)views.push("m"+i);
   if(view>=views.length)view=0;
   const src=v=>img(p,v==="cut"?"cut.webp":v+".webp");
   document.getElementById("thumbs").innerHTML=views.map((v,i)=>{const om=String(v)[0]==="m";
@@ -2017,7 +2088,7 @@ document.getElementById("waBtn").addEventListener("click",()=>logTo("whatsapp",{
 // card clicks open product
 document.addEventListener("click",e=>{
   const c=e.target.closest(".card");
-  if(c){cur=P.find(p=>p.id==c.dataset.id);size=null;view=c.dataset.v==="m"?cur.photos:0;renderProduct();const h="#product/"+cur.slug;if(location.hash===h)show();else location.hash=h;return;}
+  if(c){cur=P.find(p=>p.id==c.dataset.id);size=null;view=c.dataset.v==="m"&&!cur.nocut?cur.photos:0;renderProduct();const h="#product/"+cur.slug;if(location.hash===h)show();else location.hash=h;return;}
   const f=e.target.closest("[data-filter]");
   if(f){filter=f.dataset.filter;renderShop();}
 });
@@ -2208,7 +2279,7 @@ const Rack=(function(){
   const host=document.getElementById("rack"),wrap=document.getElementById("hangs"),sec=document.getElementById("wardrobe");
   if(!host)return {};
   const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const items=mix.slice();
+  const items=mix.filter(p=>p.cat!=="Caps"&&!p.nocut);
   const HOOK=`<svg class="hook" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 62 L20 30 Q20 24 25 21 Q31 17 31 10 Q31 2 22 2 Q13 2 13 10" fill="none" stroke="#A7AAB0" stroke-width="3" stroke-linecap="round"/><path d="M20 62 L20 30 Q20 24 25 21 Q31 17 31 10 Q31 2 22 2" fill="none" stroke="#E4E5E8" stroke-width="1" stroke-linecap="round" transform="translate(-.8 -.6)"/></svg>`;
   const W0=2*Math.PI/1.4;           // natural swing (rad/s)
   let H=[],W=0,hw=180,raf=0,visible=true,last=0,t=0;
@@ -2221,7 +2292,7 @@ const Rack=(function(){
     const n=Math.min(items.length,Math.max(5,Math.floor(span/(hw*(small?.38:.46)))+1));
     const list=items.slice(0,n);
     if(H.length!==n){
-      wrap.innerHTML=list.map((p,i)=>`<button type="button" class="hang" data-rk="${i}" style="z-index:${i+1};--t:${p.top}" aria-label="${p.name}, ${rm(p.price)}">${HOOK}<span class="garm"><img src="${img(p,"cut.webp")}" alt="" draggable="false" decoding="async"></span><span class="tag">${p.name}<small>${rm(p.price)}</small></span></button>`).join("");
+      wrap.innerHTML=list.map((p,i)=>`<button type="button" class="hang" data-rk="${i}" style="z-index:${i+1};--t:${p.top}" aria-label="${p.name}, ${rm(p.price)}">${HOOK}<span class="garm"><img src="${art(p)}" alt="" draggable="false" decoding="async"></span><span class="tag">${p.name}<small>${rm(p.price)}</small></span></button>`).join("");
       H=[...wrap.children].map((el,i)=>({el,p:list[i],x:reduceM?0:-W*.25-i*14,v:0,a:0,th:0,om:0,ph:0,pv:0,g:el.querySelector(".garm"),delay:i*.07}));
     }
     H.forEach((h,i)=>{h.home=n===1?W/2:left+span*i/(n-1);h.el.style.setProperty("--hw",hw+"px");});
@@ -2295,15 +2366,15 @@ const QV=(function(){
   const el=document.getElementById("qv");let p=null,sz=null,lastFocus=null;
   const $=id=>document.getElementById(id);
   function render(){
-    $("qvArt").innerHTML=`<img src="${img(p,"cut.webp")}" alt="${p.name}">`+(p.m?`<figure class="qv-om"><img src="${img(p,"m1.webp")}" alt="${p.name}, on model"><figcaption>On model</figcaption></figure>`:"");
+    $("qvArt").innerHTML=`<img src="${art(p)}" alt="${p.name}">`+(p.m&&!p.nocut?`<figure class="qv-om"><img src="${img(p,"m1.webp")}" alt="${p.name}, on model"><figcaption>On model</figcaption></figure>`:"");
     $("qvLine").textContent=p.cat;
     $("qvName").textContent=p.name;
     $("qvPrice").innerHTML=`<span class="now">${rm(p.price)}</span>`;
     $("qvDesc").textContent=p.desc||"";
     $("qvColour").textContent=p.colour;
     $("qvSw").innerHTML=`<button type="button" aria-label="${p.colour}" aria-pressed="true" style="background:${p.hex} url(${img(p,"sw.webp")}) center/cover"></button>`;
-    $("qvSizes").innerHTML=SIZES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===sz}">${s}</button>`).join("");
-    $("qvSizeNote").textContent=sz?sz:"Ask us to check stock";
+    $("qvSizes").innerHTML=sizesFor(p).map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===sz}">${s}</button>`).join("");
+    $("qvSizeNote").textContent=sz?sz:(p.rej?"Rejected item: ask us to measure":"Ask us to check stock");
     $("qvAdd").href=waLink(p,sz);
   }
   $("qvAdd").addEventListener("click",()=>{if(p)logTo("whatsapp",{product:p.name,size:sz||"",price:p.price});});
@@ -2514,7 +2585,7 @@ document.querySelectorAll("[data-shelf]").forEach(sh=>{
     const toks=q.split(/[\s,]+/).filter(Boolean).map(t=>ALIAS[t.replace(/[^a-z0-9-]/g,"")]||t);
     const hits=P.filter(p=>{const h=hay(p);return toks.every(t=>h.includes(t));});
     cnt.hidden=false;cnt.textContent=hits.length?(hits.length+(hits.length===1?" piece":" pieces")):"";
-    res.innerHTML=hits.length?hits.map(p=>`<li><a href="#product/${p.slug}" data-slug="${p.slug}"><img src="p/${p.slug}/cut.webp" alt="" loading="lazy" width="64" height="80"><span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span><em>RM${p.price}</em></a></li>`).join(""):`<li class="srch-none">No match for “${esc(inp.value.trim())}”. Try a colour or Oxford, Poplin, Linen, Tees. Or <a href="https://wa.me/60193136912" target="_blank" rel="noopener">ask us on WhatsApp</a>.</li>`;}
+    res.innerHTML=hits.length?hits.map(p=>`<li><a href="#product/${p.slug}" data-slug="${p.slug}"><img src="${art(p)}" alt="" loading="lazy" width="64" height="80"><span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span><em>RM${p.price}</em></a></li>`).join(""):`<li class="srch-none">No match for “${esc(inp.value.trim())}”. Try a colour or Oxford, Poplin, Linen, Tees. Or <a href="https://wa.me/60193136912" target="_blank" rel="noopener">ask us on WhatsApp</a>.</li>`;}
   let last=null;
   function open(){last=document.activeElement;box.hidden=false;document.documentElement.classList.add("srch-open");requestAnimationFrame(()=>box.classList.add("on"));setTimeout(()=>inp.focus(),30);run();}
   function close(){box.classList.remove("on");document.documentElement.classList.remove("srch-open");setTimeout(()=>{box.hidden=true;},200);if(last&&last.focus)last.focus();}
