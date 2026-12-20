@@ -1179,6 +1179,16 @@ footer{background:var(--gray)}
 .lb-grid figure:hover img{transform:scale(1.03)}
 @media(max-width:720px){.lb-grid{grid-template-columns:1fr 1fr;gap:8px}.lb-grid figure{border-radius:14px}}
 .catrow .ico img.m{object-position:50% 50%}
+/* BACK BAR (pinned under the header) */
+.backbar{border-top:1px solid rgba(0,0,0,.06)}
+.backbar .wrap{display:flex;align-items:center;min-height:40px}
+.backbar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%;font-family:var(--body);font-size:14px;color:#6E6E73;padding:8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+.backbar button b{font-weight:600;color:#1D1D1F;overflow:hidden;text-overflow:ellipsis}
+.backbar .bk-ar{font-size:22px;line-height:1;margin-top:-2px;color:#1D1D1F}
+.backbar button:hover b,.backbar button:focus-visible b{text-decoration:underline}
+.backbar button:focus-visible{outline:2px solid #1D1D1F;outline-offset:2px;border-radius:6px}
+header.site .backbar #backTo{color:#1D1D1F!important;font-weight:600}header.site .backbar .bk-ar{color:#1D1D1F!important;display:inline-block}header.site .backbar #backBtn{color:#6E6E73!important}
+@media (max-width:734px){.backbar .wrap{min-height:36px}.backbar button{font-size:13px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1301,6 +1311,7 @@ footer{background:var(--gray)}
       <a href="#about" data-nav="about">About</a>
     </nav>
   </div>
+  <div class="backbar" id="backbar" hidden><div class="wrap"><button type="button" id="backBtn"><span class="bk-ar" aria-hidden="true">‹</span> Go back to <b id="backTo">Home</b></button></div></div>
 </header>
 
 <main>
@@ -1950,7 +1961,7 @@ function renderProduct(){
   document.getElementById("relGrid").innerHTML=rel.map(card).join("");
   try{Fit.update();}catch(e){}
 }
-document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("[data-sku]");if(b){cur=P.find(x=>x.id==b.dataset.sku);renderProduct();Seen.add(cur.id);}});
+document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("[data-sku]");if(b){cur=P.find(x=>x.id==b.dataset.sku);renderProduct();Seen.add(cur.id);try{history.replaceState(history.state,"","#product/"+cur.slug);Back.relabel();}catch(err){}}});
 document.getElementById("sizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(b){size=b.dataset.size;renderProduct();}});
 document.getElementById("thumbs").addEventListener("click",e=>{const b=e.target.closest("[data-view-i]");if(b){view=+b.dataset.viewI;renderProduct();}});
 const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2400);};
@@ -1960,7 +1971,7 @@ document.getElementById("waBtn").addEventListener("click",()=>logTo("whatsapp",{
 // card clicks open product
 document.addEventListener("click",e=>{
   const c=e.target.closest(".card");
-  if(c){cur=P.find(p=>p.id==c.dataset.id);size=null;view=c.dataset.v==="m"?cur.photos:0;renderProduct();location.hash="product";if(location.hash==="#product")show();return;}
+  if(c){cur=P.find(p=>p.id==c.dataset.id);size=null;view=c.dataset.v==="m"?cur.photos:0;renderProduct();const h="#product/"+cur.slug;if(location.hash===h)show();else location.hash=h;return;}
   const f=e.target.closest("[data-filter]");
   if(f){filter=f.dataset.filter;renderShop();}
 });
@@ -2260,7 +2271,7 @@ const QV=(function(){
     if(e.target.closest("[data-qv-close]"))return close();
     const s=e.target.closest("[data-s]");if(s){sz=s.dataset.s;render();return;}
   });
-  $("qvMore").addEventListener("click",e=>{e.preventDefault();cur=p;size=sz;view=0;renderProduct();close();setTimeout(()=>{location.hash="product";},150);});
+  $("qvMore").addEventListener("click",e=>{e.preventDefault();cur=p;size=sz;view=0;renderProduct();close();setTimeout(()=>{location.hash="product/"+cur.slug;},150);});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!el.hidden)close();});
   return {open,close};
 })();
@@ -2474,8 +2485,27 @@ const Seen=(()=>{const K="trioSeen";
   function add(id){put([id,...get().filter(x=>x!==id)].slice(0,10));render();}
   document.addEventListener("click",e=>{if(e.target.closest(".seen-clear")){put([]);render();}});
   render();return {add,render};})();
+// Back bar: remembers the pages visited in this tab (newest last).
+const Back=(()=>{const stack=[];const bar=document.getElementById("backbar"),to=document.getElementById("backTo");
+  const NAMES={home:"Home",shop:"Shop",rewards:"Rewards",care:"Care",about:"About"};
+  const norm=h=>{h=(h||"").replace(/^#/,"");const [v,sl]=h.split("/");if(v==="product"){const p=P.find(x=>x.slug===sl)||cur;return "product/"+p.slug;}return VIEWS.includes(v)?v:"home";};
+  const label=h=>{const [v,sl]=h.split("/");if(v==="product"){const p=P.find(x=>x.slug===sl);return p?p.name:"Shop";}return NAMES[v]||"Home";};
+  const fallback=h=>h.startsWith("product")?"shop":(h==="home"?null:"home");
+  const target=()=>stack.length>1?stack[stack.length-2]:fallback(stack[stack.length-1]||"home");
+  function relabel(){const here=norm(location.hash);if(stack.length)stack[stack.length-1]=here;const t=target();bar.hidden=!t;document.body.classList.toggle("has-back",!!t);if(t)to.textContent=label(t);}
+  function visit(){const here=norm(location.hash);
+    if(stack.length>1&&stack[stack.length-2]===here)stack.pop();
+    else if(stack[stack.length-1]!==here)stack.push(here);
+    if(stack.length>30)stack.splice(0,stack.length-30);relabel();}
+  document.getElementById("backBtn").addEventListener("click",()=>{if(stack.length>1)history.back();else{const t=target();if(t)location.hash=t;}});
+  return {visit,relabel};})();
 function show(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  const parts=location.hash.slice(1).split("/");
+  const v=VIEWS.includes(parts[0])?parts[0]:"home";
+  if(v==="product"){const p=parts[1]&&P.find(x=>x.slug===parts[1]);
+    if(p&&p!==cur){cur=p;size=null;view=0;renderProduct();}
+    if(!p){try{history.replaceState(history.state,"","#product/"+cur.slug);}catch(e){}}}
+  Back.visit();
   if(v==="product"&&cur)Seen.add(cur.id);
   if(firstShow||reduce){firstShow=false;apply(v);return;}
   clearTimeout(busy);
