@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trio PRL</title>
+<link rel="canonical" href="https://trioprl.com/">
 <meta name="description" content="Trio PRL. Oxford, poplin and linen shirts and collared tees. Visit us at Teras Jernang, Bangi, or order on WhatsApp.">
 <meta name="claude:search" content="Trio PRL store website: browse Oxford, poplin and linen shirts and collared tees, see them on model, and order on WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2070,11 +2071,13 @@ const rm=n=>"RM"+n.toLocaleString("en-MY");
 const off=()=>0;
 // WhatsApp: add the shop's number here (country code, no + or spaces), e.g. "60123456789".
 const WA_NUMBER="60193136912";
+// Public site address, used for product links in WhatsApp messages.
+const SITE="https://trioprl.com/";
 // Google Sheet: paste the Apps Script web app URL (ends in /exec) here once the site is live.
 // Empty = demo mode, nothing is sent. See the Setup tab in "Trio PRL website sign-ups".
 const SHEET_URL="";
 const logTo=(type,data)=>{if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type,page:location.hash.slice(1)||"home",...data})});}catch(e){}};
-const waLink=(p,sz)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi Trio PRL, is the ${p.name} (${rm(p.price)})${sz?` available in size ${sz}`:" available"}?`)}`;
+const waLink=(p,sz)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi Trio PRL, is the ${p.name} (${rm(p.price)})${sz?` available in size ${sz}`:" available"}?\n${SITE}#product/${p.slug}`)}`;
 function card(p,i=0){
   return `<button class="card" type="button" data-id="${p.id}" style="--i:${i}">
     <div class="frame"><div class="art shot"><img src="${art(p)}"${p.nocut?' class="ph"':""} alt="${p.name}" loading="lazy" decoding="async" width="800" height="1000"></div><span class="quick">View piece</span>${p.m?'<span class="onm">On model</span>':""}${p.rej?'<span class="rejb">Rejected item</span>':""}</div>
@@ -2437,7 +2440,7 @@ const Bag=(function(){
   const prod=i=>P.find(p=>p.id===i.id);
   const count=()=>items.reduce((n,i)=>n+i.qty,0);
   const total=()=>items.reduce((n,i)=>n+prod(i).price*i.qty,0);
-  const base=()=>location.href.split("#")[0];
+  const base=()=>SITE;
   function message(){
     const lines=["Hi Trio PRL, I'd like to order these pieces from your website:",""];
     items.forEach((i,n)=>{const p=prod(i);
