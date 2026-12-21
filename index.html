@@ -1297,6 +1297,71 @@ html.bag-open{overflow:hidden}
 /* on-model photo cards fill the frame; tags don't collide on phone (2026-12-21) */
 .card .art.shot img.ph{position:static;padding:0!important;border:0;background:none;object-fit:cover;object-position:50% 20%}
 @media (max-width:734px){.card .onm~.rejb{top:42px;left:12px;right:auto}}
+/* ===== Customer details: bag form + Trio's Circle pop-up ===== */
+.bag-scroll{flex:1;overflow:auto;overscroll-behavior:contain}
+.bag-scroll .bag-list{flex:none;overflow:visible}
+.cf{font-family:var(--body);color:#1D1D1F}
+.cf[hidden]{display:none}
+.bag-me{margin:4px 22px 22px;padding:18px;background:#F5F5F7;border-radius:16px}
+.bag-me h3{font:600 17px/1.3 var(--display);margin:0;letter-spacing:-.01em}
+.cf-sub{font:13px/1.45 var(--body);color:#6E6E73;margin:4px 0 12px}
+.cf-f{display:block;margin-top:10px}
+.cf-f>span:first-child{display:block;font:600 12px/1.3 var(--body);color:#1D1D1F;margin-bottom:5px}
+.cf-f em{font-style:normal;font-weight:400;color:#6E6E73}
+.cf input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:46px;font:16px var(--body);padding:0 14px;border:1px solid #D2D2D7;border-radius:12px;background:#fff;color:#1D1D1F;-webkit-appearance:none;appearance:none}
+.cf input:not([type=checkbox]):focus{outline:0;border-color:#1D1D1F;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.cf-f>.cf-ph{display:flex;align-items:stretch;border:1px solid #D2D2D7;border-radius:12px;background:#fff;overflow:hidden}
+.cf-ph:focus-within{border-color:#1D1D1F;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.cf-ph i{font-style:normal;display:grid;place-items:center;padding:0 4px 0 14px;font:16px var(--body);color:#6E6E73}
+.cf .cf-ph input{border:0!important;box-shadow:none!important;padding-left:6px}
+.cf .bad,.cf-ph.bad{border-color:#D70015!important}
+.cf-tick{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font:12.5px/1.45 var(--body);color:#3A3A3C;cursor:pointer}
+.cf-tick input{flex:none;width:19px;height:19px;margin:0;accent-color:#1D1D1F;cursor:pointer}
+.cf-tick.bad span{color:#D70015}
+.cf-tick[hidden]{display:none}
+.cf-err{font:600 13px/1.4 var(--body);color:#D70015;margin:10px 0 0}
+.cf-err:empty{display:none}
+.cf-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.cf-saved{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;font:14px/1.4 var(--body)}
+.cf-saved[hidden]{display:none}
+.cf-saved button{all:unset;cursor:pointer;font:600 13px var(--body);text-decoration:underline;text-underline-offset:3px}
+#bmFields[hidden]{display:none}
+.circ{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px}
+.circ[hidden]{display:none}
+.circ-back{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.circ-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:24px;padding:30px 26px 18px;box-shadow:0 30px 80px rgba(0,0,0,.25);font-family:var(--body);color:#1D1D1F;transform:translateY(24px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.circ.on .circ-back{opacity:1}.circ.on .circ-card{transform:none;opacity:1}
+.circ-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:26px;line-height:1;color:#6E6E73}
+.circ-x:hover,.circ-x:focus-visible{background:#F5F5F7;color:#1D1D1F}
+.circ-eye{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#6E6E73;margin:0}
+.circ-card h2{font:700 clamp(30px,6vw,38px)/1.05 var(--display);letter-spacing:-.03em;margin:8px 0 8px}
+.circ-sub{font:15px/1.45 var(--body);color:#6E6E73;margin:0 0 16px}
+.circ-perks{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.circ-perks li{display:flex;align-items:center;gap:8px;background:#F5F5F7;border-radius:12px;padding:10px 11px;font:600 13px/1.25 var(--body)}
+.circ-perks svg{flex:none;width:20px;height:20px;fill:none;stroke:#1D1D1F;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.circ-go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;width:100%;min-height:50px;margin-top:14px;border-radius:999px;background:#1D1D1F;color:#fff;font:600 16px var(--body)}
+.circ-go:hover{background:#000}.circ-go:focus-visible{outline:3px solid rgba(0,0,0,.25);outline-offset:2px}
+.circ-later{all:unset;cursor:pointer;display:block;margin:12px auto 4px;font:14px var(--body);color:#6E6E73;padding:6px 10px}
+.circ-later:hover{color:#1D1D1F}
+.circ-done{text-align:center;padding:16px 4px 8px}
+.circ-done[hidden]{display:none}
+.circ-done p{font:15px/1.5 var(--body);color:#6E6E73;margin:0 auto;max-width:330px}
+.circ-tick{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#1D1D1F;margin-bottom:8px}
+.circ-tick svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){
+  .circ{place-items:end center;padding:0}
+  .circ-card{width:100%;border-radius:24px 24px 0 0;padding:22px 20px calc(10px + env(safe-area-inset-bottom,0px));max-height:94dvh;transform:translateY(100%)}
+  .circ-card h2{font-size:30px;margin:6px 0 6px}
+  .circ-sub{font-size:14px;margin-bottom:12px}
+  .circ-perks{gap:6px}
+  .circ-perks li{padding:8px 9px;font-size:12.5px;gap:7px}
+  .circ-perks svg{width:18px;height:18px}
+  .circ .cf-f{margin-top:8px}
+  .circ .cf input:not([type=checkbox]){min-height:44px}
+  .circ-go{min-height:48px;margin-top:12px}
+  .circ-later{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.circ-card,.circ-back{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1997,11 +2062,60 @@ html.bag-open{overflow:hidden}
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="circ" id="circ" hidden>
+  <div class="circ-back" data-circ-close></div>
+  <div class="circ-card" role="dialog" aria-modal="true" aria-labelledby="circT">
+    <button type="button" class="circ-x" data-circ-close aria-label="Close">×</button>
+    <div id="circMain">
+      <p class="circ-eye">Trio's Circle</p>
+      <h2 id="circT">Join the Circle.</h2>
+      <p class="circ-sub">Members hear first and pay less. Free to join.</p>
+      <ul class="circ-perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Exclusive rewards</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>Member discounts</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.3C7 7 9 7 12 7c3 0 5 0 5-1.3C17 3.5 13.5 4 12 7z"/></svg>Surprise gifts</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Early access</li>
+      </ul>
+      <form class="cf" id="circF" novalidate>
+        <label class="cf-f"><span>Name</span><input id="ciName" autocomplete="name" maxlength="80" required></label>
+        <label class="cf-f"><span>WhatsApp number</span><span class="cf-ph"><i>+60</i><input id="ciPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" maxlength="16" required></span></label>
+        <label class="cf-f"><span>Email <em>(optional)</em></span><input id="ciEmail" type="email" autocomplete="email" maxlength="120"></label>
+        <label class="cf-tick"><input type="checkbox" id="ciPdpa"><span>I agree Trio PRL may keep my details and contact me by WhatsApp or email about offers, under Malaysia's PDPA 2010. I can opt out any time.</span></label>
+        <input class="cf-hp" id="ciHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="cf-err" id="ciErr" aria-live="polite"></p>
+        <button class="circ-go" type="submit">Join Trio's Circle</button>
+      </form>
+      <button type="button" class="circ-later" data-circ-close>Not now</button>
+    </div>
+    <div class="circ-done" id="circDone" hidden>
+      <span class="circ-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2>You're in<span id="circWho"></span>.</h2>
+      <p>Welcome to Trio's Circle. We'll WhatsApp you first when new pieces land and when member rewards open.</p>
+      <button type="button" class="circ-go" data-circ-close>Keep browsing</button>
+    </div>
+  </div>
+</div>
 <div class="bag" id="bag" hidden>
   <div class="bag-back" data-bag-close></div>
   <div class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
     <div class="bag-head"><h2 id="bagTitle">Your bag</h2><button type="button" class="bag-x" data-bag-close aria-label="Close bag">×</button></div>
+    <div class="bag-scroll" id="bagScroll">
     <ul class="bag-list" id="bagList"></ul>
+    <form class="cf bag-me" id="bagMe" novalidate>
+      <h3>Your details</h3>
+      <p class="cf-sub">So we know it's you when your WhatsApp comes in.</p>
+      <div class="cf-saved" id="bmSaved" hidden><span>Ordering as <b id="bmWho"></b></span><button type="button" id="bmEdit">Change</button></div>
+      <div id="bmFields">
+        <label class="cf-f"><span>Full name</span><input id="bmName" autocomplete="name" maxlength="80" required></label>
+        <label class="cf-f"><span>WhatsApp number</span><span class="cf-ph"><i>+60</i><input id="bmPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" maxlength="16" required></span></label>
+        <label class="cf-f"><span>Email <em>(optional)</em></span><input id="bmEmail" type="email" autocomplete="email" maxlength="120"></label>
+        <label class="cf-tick"><input type="checkbox" id="bmPdpa"><span>I agree Trio PRL may keep these details to handle my order and contact me, under Malaysia's PDPA 2010.</span></label>
+      </div>
+      <label class="cf-tick" id="bmCircleRow"><input type="checkbox" id="bmCircle"><span>Also add me to <b>Trio's Circle</b> for member rewards, discounts and early access.</span></label>
+      <input class="cf-hp" id="bmHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cf-err" id="bmErr" aria-live="polite"></p>
+    </form>
+    </div>
     <div class="bag-empty" id="bagEmpty" hidden><b>Your bag is empty.</b>Pick a size and tap "Add to bag" on any piece.<br><a class="btn solid" href="#shop" data-bag-close>Browse the shop</a></div>
     <div class="bag-foot" id="bagFoot">
       <div class="bag-total">Total <b id="bagTotal">RM0</b></div>
@@ -2090,6 +2204,37 @@ const SITE="https://trioprl.com/";
 // Empty = demo mode, nothing is sent. See the Setup tab in "Trio PRL website sign-ups".
 const SHEET_URL="";
 const logTo=(type,data)=>{if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type,page:location.hash.slice(1)||"home",...data})});}catch(e){}};
+// ===== Who this visitor is: kept on this device only (localStorage "trioMe"), so nobody types their details twice =====
+const Me=(function(){
+  const K="trioMe";let me={};
+  try{me=JSON.parse(localStorage.getItem(K)||"{}")||{};}catch(e){me={};}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(me));}catch(e){}};
+  // Any Malaysian way of writing a mobile number -> "+60123456789" ("" if it doesn't look right)
+  const phone=v=>{let d=String(v||"").replace(/\D/g,"");if(d.startsWith("60"))d=d.slice(2);d=d.replace(/^0+/,"");return d.length>=8&&d.length<=10?"+60"+d:"";};
+  const local=p=>p?p.slice(3):"";
+  const pretty=p=>p?"+60 "+local(p).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3"):"";
+  const okEmail=v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  // One visit per browser session; returning customers bump "Visits" in the Sheet.
+  let visits=0;
+  try{visits=parseInt(localStorage.getItem("trioVisits"),10)||0;
+    if(sessionStorage.getItem("trioSess")!=="1"){visits++;localStorage.setItem("trioVisits",visits);sessionStorage.setItem("trioSess","1");
+      if(me.phone)setTimeout(()=>logTo("visit",{phone:me.phone}),2000);}}catch(e){}
+  // Checks a name / phone / email / consent set of fields; marks the bad ones. Returns the values or null.
+  // errEl === false: check quietly, without marking anything.
+  function check(f,errEl){
+    const q=errEl===false,mark=(x,b)=>{if(!q)x.classList.toggle("bad",b);};
+    const name=f.name.value.trim().replace(/\s+/g," "),ph=phone(f.phone.value),email=f.email.value.trim(),ok=f.pdpa?f.pdpa.checked:true;
+    const bad=[];
+    mark(f.name,name.length<2);if(name.length<2)bad.push([f.name,"your name"]);
+    mark(f.phone.parentNode,!ph);if(!ph)bad.push([f.phone,"a Malaysian WhatsApp number (e.g. 12 345 6789)"]);
+    mark(f.email,!okEmail(email));if(!okEmail(email))bad.push([f.email,"a valid email, or leave it empty"]);
+    if(f.pdpa){mark(f.pdpa.closest(".cf-tick"),!ok);if(!ok)bad.push([f.pdpa,"your OK to keep your details (tick the box)"]);}
+    if(errEl){const t=bad.map(b=>b[1]);errEl.textContent=t.length?"Please add "+(t.length>1?t.slice(0,-1).join("; ")+" and "+t[t.length-1]:t[0])+".":"";}
+    return bad.length?{bad:bad[0][0]}:{name,phone:ph,email};
+  }
+  function fill(f){if(me.name&&!f.name.value)f.name.value=me.name;if(me.phone&&!f.phone.value)f.phone.value=local(me.phone);if(me.email&&!f.email.value)f.email.value=me.email;}
+  return {get:()=>me,set(o){Object.assign(me,o);save();},phone,pretty,check,fill,visits:()=>visits};
+})();
 const waLink=(p,sz)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi Trio PRL, is the ${p.name} (${rm(p.price)})${sz?` available in size ${sz}`:" available"}?\n${SITE}#product/${p.slug}`)}`;
 function card(p,i=0){
   return `<button class="card" type="button" data-id="${p.id}" style="--i:${i}">
@@ -2449,8 +2594,36 @@ const Bag=(function(){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const K="trioBag",el=document.getElementById("bag"),$=id=>document.getElementById(id);let items=[],lastFocus=null;
   try{items=(JSON.parse(localStorage.getItem(K)||"[]")||[]).filter(i=>P.some(p=>p.id===i.id)&&i.size&&i.qty>0);}catch(e){items=[];}
-  const save=()=>{try{localStorage.setItem(K,JSON.stringify(items));}catch(e){}};
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(items));}catch(e){}touch();};
   const prod=i=>P.find(p=>p.id===i.id);
+  // Each bag gets a ref so the Sheet updates one row per bag instead of adding duplicates.
+  const RK="trioBagRef";let st={};try{st=JSON.parse(localStorage.getItem(RK)||"{}")||{};}catch(e){st={};}
+  const saveRef=()=>{try{localStorage.setItem(RK,JSON.stringify(st));}catch(e){}};
+  function touch(){if(!items.length){st={};}else if(!st.ref||st.sent){st={ref:"B"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase(),sent:false};}saveRef();}
+  const F={name:$("bmName"),phone:$("bmPhone"),email:$("bmEmail"),pdpa:$("bmPdpa")};let editing=false,lastSig="",logT=0;
+  const known=()=>{const m=Me.get();return !!(m.name&&m.phone&&m.consent);};
+  function details(){
+    const m=Me.get(),saved=known()&&!editing;
+    $("bmSaved").hidden=!saved;$("bmFields").hidden=saved;
+    if(saved)$("bmWho").textContent=`${m.name} · ${Me.pretty(m.phone)}`;else{Me.fill(F);if(m.consent&&!F.pdpa.dataset.t)F.pdpa.checked=true;}
+    $("bmCircleRow").hidden=!!m.joined;
+  }
+  // Returns the customer's details from the form (or saved ones), or null after showing what's missing.
+  function who(show){
+    if(known()&&!editing){const m=Me.get();return {name:m.name,phone:m.phone,email:m.email||""};}
+    const r=Me.check(F,show?$("bmErr"):false);
+    return r.bad?null:r;
+  }
+  function sendLog(sent){
+    if(!items.length||$("bmHp").value)return;const w=who(sent);if(!w)return;
+    const circle=!Me.get().joined&&$("bmCircle").checked;
+    Me.set({name:w.name,phone:w.phone,email:w.email,consent:true,...(circle?{joined:true}:{})});
+    const data={ref:st.ref,name:w.name,phone:w.phone,email:w.email,consent:"yes",circle:circle?"yes":"",
+      items:items.map(i=>`${prod(i).name} (${i.size}) x${i.qty}`).join("; "),pieces:count(),total:total(),sent:sent?"yes":"no"};
+    const sig=JSON.stringify(data);if(sig===lastSig)return true;lastSig=sig;
+    logTo("checkout",data);return true;
+  }
+  const quietLog=()=>{clearTimeout(logT);logT=setTimeout(()=>sendLog(false),1500);};
   const count=()=>items.reduce((n,i)=>n+i.qty,0);
   const total=()=>items.reduce((n,i)=>n+prod(i).price*i.qty,0);
   const base=()=>SITE;
@@ -2463,15 +2636,19 @@ const Bag=(function(){
       if(p.rej)lines.push("   NOTE: Rejected item. Sizing is tricky, please measure it for me before I pay.");
       lines.push(`   ${base()}#product/${p.slug}`);
       lines.push("");});
-    const c=count();
-    lines.push(`Total: ${rm(total())} (${c} ${c===1?"piece":"pieces"})`,"","Please confirm stock, sizes and payment with me. Thank you!");
+    const c=count(),m=Me.get();
+    lines.push(`Total: ${rm(total())} (${c} ${c===1?"piece":"pieces"})`,"");
+    if(m.name)lines.push(`Name: ${m.name}`);
+    if(st.ref)lines.push(`Ref: ${st.ref}`);
+    lines.push("","Please confirm stock, sizes and payment with me. Thank you!");
     return lines.join("\n");
   }
   function badge(pop){const n=count(),b=$("bagN");b.textContent=n;b.hidden=!n;$("bagBtn").setAttribute("aria-label",n?`Bag, ${n} ${n===1?"piece":"pieces"}`:"Bag");
     if(pop){const bt=$("bagBtn");bt.classList.remove("pop");void bt.offsetWidth;bt.classList.add("pop");}}
   function render(){
     badge();
-    const empty=!items.length;$("bagEmpty").hidden=!empty;$("bagFoot").hidden=empty;$("bagList").hidden=empty;
+    const empty=!items.length;$("bagEmpty").hidden=!empty;$("bagFoot").hidden=empty;$("bagList").hidden=empty;$("bagMe").hidden=empty;
+    if(!empty){details();if(!el.hidden)quietLog();}
     $("bagList").innerHTML=items.map((i,n)=>{const p=prod(i);return `<li class="bag-item">
       <img src="${art(p)}" alt="" loading="lazy" width="72" height="90">
       <div><button type="button" class="bi-name" data-go="${n}">${esc(p.name)}</button>
@@ -2489,8 +2666,8 @@ const Bag=(function(){
     save();render();badge(true);toast(`Added ${p.name} (${size}) to your bag.`);
   }
   function open(){render();lastFocus=document.activeElement;el.hidden=false;document.documentElement.classList.add("bag-open");
-    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));setTimeout(()=>el.querySelector(".bag-x").focus(),60);}
-  function close(){el.classList.remove("on");document.documentElement.classList.remove("bag-open");setTimeout(()=>{el.hidden=true;},320);if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));setTimeout(()=>el.querySelector(".bag-x").focus(),60);if(items.length)quietLog();}
+  function close(){clearTimeout(logT);sendLog(false);el.classList.remove("on");document.documentElement.classList.remove("bag-open");setTimeout(()=>{el.hidden=true;},320);if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});}
   el.addEventListener("click",e=>{
     const t=e.target.closest("[data-bag-close],[data-inc],[data-dec],[data-rm],[data-go]");if(!t)return;
     if(t.hasAttribute("data-bag-close")){if(t.tagName!=="A")e.preventDefault();return close();}
@@ -2502,12 +2679,59 @@ const Bag=(function(){
     save();render();
   });
   $("bagClear").addEventListener("click",()=>{items=[];save();render();});
-  $("bagSend").addEventListener("click",()=>{logTo("whatsapp",{product:items.map(i=>`${prod(i).name} (${i.size}) x${i.qty}`).join("; "),size:"bag",price:total()});});
+  $("bagSend").addEventListener("click",e=>{
+    clearTimeout(logT);
+    if(!sendLog(true)){e.preventDefault();editing=true;details();
+      const r=Me.check(F,$("bmErr"));$("bagMe").scrollIntoView({behavior:"smooth",block:"start"});if(r.bad)setTimeout(()=>r.bad.focus({preventScroll:true}),350);return;}
+    editing=false;$("bagSend").href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message())}`;
+    st.sent=true;saveRef();setTimeout(details,400);
+  });
+  $("bmEdit").addEventListener("click",()=>{editing=true;details();F.name.focus();});
+  $("bagMe").addEventListener("input",e=>{if(e.target===F.pdpa)F.pdpa.dataset.t="1";if($("bmErr").textContent)Me.check(F,$("bmErr"));quietLog();});
+  $("bagMe").addEventListener("change",e=>{if(e.target===F.pdpa)F.pdpa.dataset.t="1";quietLog();});
+  $("bagMe").addEventListener("submit",e=>e.preventDefault());
   $("bagBtn").addEventListener("click",open);
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!el.hidden)close();});
   addEventListener("storage",e=>{if(e.key===K){try{items=JSON.parse(e.newValue||"[]")||[];}catch(err){items=[];}render();}});
   render();
-  return {add,open,message};
+  return {add,open,message,refresh:render};
+})();
+// ===== Trio's Circle pop-up: after 20s on a first visit, 6s on a return visit. Never again once joined;
+// "Not now" hides it for 3 days. trioprl.com/?join opens it straight away (for an IG bio link). =====
+const Circle=(function(){
+  const el=document.getElementById("circ"),$=id=>document.getElementById(id);if(!el)return {};
+  const F={name:$("ciName"),phone:$("ciPhone"),email:$("ciEmail"),pdpa:$("ciPdpa")};let t=0,lastFocus=null;
+  const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v);}catch(e){}};
+  const later=()=>{try{return parseInt(localStorage.getItem("trioCircLater"),10)||0;}catch(e){return 0;}};
+  const allowed=()=>!Me.get().joined&&!ss("trioCircShown")&&Date.now()-later()>3*864e5;
+  const busy=()=>document.hidden||document.getElementById("hello")||document.documentElement.classList.contains("bag-open")||!document.getElementById("qv").hidden||/(bag|qv)-open/.test(document.documentElement.className);
+  function schedule(ms){clearTimeout(t);t=setTimeout(()=>{if(!allowed())return;if(busy())return schedule(5000);open();},ms);}
+  function open(){
+    const m=Me.get();$("circMain").hidden=!!m.joined;$("circDone").hidden=!m.joined;
+    if(m.joined)$("circWho").textContent=m.name?", "+m.name.split(" ")[0]:"";else Me.fill(F);
+    ss("trioCircShown","1");lastFocus=document.activeElement;el.hidden=false;document.documentElement.style.overflow="hidden";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));
+    setTimeout(()=>(m.joined?el.querySelector(".circ-x"):(F.name.value?F.pdpa:F.name)).focus({preventScroll:true}),80);
+  }
+  function close(){
+    if(!Me.get().joined){try{localStorage.setItem("trioCircLater",Date.now());}catch(e){}}
+    el.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{el.hidden=true;},380);
+    if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+  }
+  el.addEventListener("click",e=>{if(e.target.closest("[data-circ-close]"))close();});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!el.hidden)close();});
+  $("circF").addEventListener("input",()=>{if($("ciErr").textContent)Me.check(F,$("ciErr"));});
+  $("circF").addEventListener("submit",e=>{
+    e.preventDefault();const r=Me.check(F,$("ciErr"));if(r.bad)return r.bad.focus();
+    Me.set({name:r.name,phone:r.phone,email:r.email,consent:true,joined:true});
+    if(!$("ciHp").value)logTo("circle",{name:r.name,phone:r.phone,email:r.email,consent:"yes"});
+    $("circWho").textContent=", "+r.name.split(" ")[0];$("circMain").hidden=true;$("circDone").hidden=false;
+    el.querySelector(".circ-card").scrollTop=0;el.querySelector("#circDone .circ-go").focus({preventScroll:true});
+    if(Bag.refresh)Bag.refresh();
+  });
+  if(/[?&]join\b/.test(location.search))setTimeout(open,600);
+  else if(allowed())schedule(Me.visits()>=2?6000:20000);
+  return {open};
 })();
 // Add to bag: needs a size first (caps are always "One size")
 function needSize(elId){const s=document.getElementById(elId);s.classList.remove("need");void s.offsetWidth;s.classList.add("need");toast("Pick a size first.");}
@@ -2841,6 +3065,6 @@ addEventListener("scroll",()=>hdr.classList.toggle("small",scrollY>40),{passive:
 {const f=document.getElementById("soonForm"),inp=document.getElementById("soonPhone"),note=document.getElementById("soonNote");
  if(f)f.addEventListener("submit",e=>{e.preventDefault();const d=inp.value.replace(/\D/g,"").replace(/^60/,"").replace(/^0/,"");
   if(d.length<8||d.length>10){f.classList.add("bad");note.textContent="Please enter a Malaysian mobile number, e.g. 12 345 6789.";inp.focus();return;}
-  f.classList.remove("bad");f.classList.add("done");try{logTo("rewards",{phone:"+60"+d});}catch(err){}note.textContent="Thanks. We'll WhatsApp +60 "+d+" when it's live."+(typeof SHEET_URL==="string"&&SHEET_URL?"":" (Demo: nothing is sent.)");f.reset();});
+  f.classList.remove("bad");f.classList.add("done");try{logTo("rewards",{phone:"+60"+d});if(!Me.get().phone)Me.set({phone:"+60"+d});}catch(err){}note.textContent="Thanks. We'll WhatsApp +60 "+d+" when it's live."+(typeof SHEET_URL==="string"&&SHEET_URL?"":" (Demo: nothing is sent.)");f.reset();});
  if(inp)inp.addEventListener("input",()=>f.classList.remove("bad"));}
 </script>
