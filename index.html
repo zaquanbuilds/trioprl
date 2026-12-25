@@ -1294,15 +1294,15 @@ html.bag-open{overflow:hidden}
   .filters button{font-size:16px;padding:11px 18px;min-height:46px}
   [data-view="shop"] .toolbar>div:last-child{justify-content:space-between}
 }
-/* ===== Customer Survey pop-up (frame and motion from the 21 Dec Trio's Circle pop-up) ===== */
+/* ===== Trio Circle pop-up (frame and motion from the 21 Dec Trio's Circle pop-up) ===== */
 .sv{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px}
 .sv[hidden]{display:none}
 .sv-back{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sv-card{position:relative;width:min(940px,100%);height:min(640px,calc(100dvh - 40px));overflow:hidden;background:#f7f0d9;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(24px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.sv-card{position:relative;width:min(940px,100%);height:min(640px,calc(100dvh - 40px));overflow:hidden;background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(24px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .sv.on .sv-back{opacity:1}.sv.on .sv-card{transform:none;opacity:1}
 .sv iframe{display:block;width:100%;height:100%;border:0}
-.sv-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:26px/1 var(--body);color:#1D1D1F;background:rgba(255,255,255,.75)}
-.sv-x:hover{background:#fff}.sv-x:focus-visible{outline:3px solid #283454;outline-offset:2px}
+.sv-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:26px/1 var(--body);color:#1D1D1F;background:#F5F5F7}
+.sv-x:hover{background:#E8E8ED}.sv-x:focus-visible{outline:3px solid #1D1D1F;outline-offset:2px}
 @media (max-width:820px){.sv{place-items:end center;padding:0}.sv-card{width:min(560px,100%);height:min(740px,92dvh);border-radius:28px 28px 0 0;transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.sv-card,.sv-back{transition:none}}
 /* on-model photo cards fill the frame; tags don't collide on phone (2026-12-21) */
@@ -1679,15 +1679,11 @@ html.bag-open{overflow:hidden}
           <g class="base"><rect x="44" y="92" width="152" height="92" rx="4"/><path d="M120 92v92"/></g>
         </svg>
       </div>
-      <form class="soon-form" id="soonForm" novalidate>
+      <div class="soon-form">
         <p class="soon-q">Be the first to know.</p>
-        <div class="soon-row">
-          <label for="soonPhone" hidden>WhatsApp number</label>
-          <span class="cc">+60</span><input id="soonPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp number" required>
-          <button class="btn solid" type="submit">Tell me when it's live</button>
-        </div>
-        <p class="soon-note" id="soonNote" aria-live="polite">One message when it launches. Nothing else.</p>
-      </form>
+        <button class="btn solid" type="button" data-join>Join the Circle</button>
+        <p class="soon-note">Free to join. We'll WhatsApp you when rewards open.</p>
+      </div>
     </div>
   </section>
   <div class="soon-old" hidden>
@@ -2010,7 +2006,7 @@ html.bag-open{overflow:hidden}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sv" id="sv" hidden>
   <div class="sv-back" data-sv-close></div>
-  <div class="sv-card" role="dialog" aria-modal="true" aria-label="Customer Survey"><button type="button" class="sv-x" data-sv-close aria-label="Close the survey">×</button></div>
+  <div class="sv-card" role="dialog" aria-modal="true" aria-label="Join the Trio Circle"><button type="button" class="sv-x" data-sv-close aria-label="Close">×</button></div>
 </div>
 <div class="bag" id="bag" hidden>
   <div class="bag-back" data-bag-close></div>
@@ -2853,9 +2849,10 @@ addEventListener("scroll",()=>hdr.classList.toggle("small",scrollY>40),{passive:
 })();
 </script>
 <script>
-// ===== Customer Survey pop-up =====
+// ===== Trio Circle pop-up =====
 // Opens once, after 15 seconds of browsing. Waits while the welcome, bag, quick view or search is open, or someone is typing.
-// Closing it hides it for 30 days. Sending it hides it for good. The survey itself is the page at /join.
+// Closing it hides it for 30 days. Joining hides it for good. The form itself is the page at /join.
+// Anything with data-join opens it straight away.
 (function(){
   const WAIT=15,REST=30*864e5,el=document.getElementById("sv"),card=el.querySelector(".sv-card"),x=el.querySelector(".sv-x"),root=document.documentElement;
   const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
@@ -2864,7 +2861,8 @@ addEventListener("scroll",()=>hdr.classList.toggle("small",scrollY>40),{passive:
   const shut=id=>{const e=document.getElementById(id);return !e||e.hidden;};
   const busy=()=>document.hidden||document.getElementById("hello")||!["bag","qv","srch"].every(shut)||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"");
   function open(){
-    frame=document.createElement("iframe");frame.name="survey";frame.title="Customer Survey";frame.src="join/index.html";card.append(frame);
+    if(!el.hidden)return;
+    frame=document.createElement("iframe");frame.name="survey";frame.title="Join the Trio Circle";frame.src="join/index.html";card.append(frame);
     last=document.activeElement;el.hidden=false;root.style.overflow="hidden";
     requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));setTimeout(()=>x.focus({preventScroll:true}),80);
   }
@@ -2878,14 +2876,8 @@ addEventListener("scroll",()=>hdr.classList.toggle("small",scrollY>40),{passive:
   document.addEventListener("focusin",e=>{if(!el.hidden&&el.classList.contains("on")&&!el.contains(e.target))x.focus({preventScroll:true});});
   addEventListener("keydown",e=>{if(e.key==="Escape")close();});
   addEventListener("message",e=>{if(!frame||e.source!==frame.contentWindow)return;const m=e.data?.trioSurvey;if(m==="done"){sent=true;set("trioSurvey","done");}if(m==="close")close();});
+  document.addEventListener("click",e=>{if(e.target.closest("[data-join]")){e.preventDefault();open();}});
   if(!may())return;
   const t=setInterval(()=>{if(!document.hidden)secs++;if(secs<WAIT||busy())return;clearInterval(t);if(may())open();},1000);
 })();
-</script>
-<script>
-{const f=document.getElementById("soonForm"),inp=document.getElementById("soonPhone"),note=document.getElementById("soonNote");
- if(f)f.addEventListener("submit",e=>{e.preventDefault();const d=inp.value.replace(/\D/g,"").replace(/^60/,"").replace(/^0/,"");
-  if(d.length<8||d.length>10){f.classList.add("bad");note.textContent="Please enter a Malaysian mobile number, e.g. 12 345 6789.";inp.focus();return;}
-  f.classList.remove("bad");f.classList.add("done");try{logTo("rewards",{phone:"+60"+d});}catch(err){}note.textContent="Thanks. We'll WhatsApp +60 "+d+" when it's live."+(typeof SHEET_URL==="string"&&SHEET_URL?"":" (Demo: nothing is sent.)");f.reset();});
- if(inp)inp.addEventListener("input",()=>f.classList.remove("bad"));}
 </script>
